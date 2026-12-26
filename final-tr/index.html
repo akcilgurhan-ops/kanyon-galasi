@@ -15,7 +15,7 @@ p{margin:8px 0 13px;overflow-wrap:anywhere}button{font:inherit;cursor:pointer}bu
 .roundTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.roundTabs button{min-height:46px;background:#161718;color:var(--gold);border:1px solid var(--border);border-radius:5px}
 .entry{background:#151719;border:1px solid var(--border);border-radius:6px;padding:15px;margin:15px 0}.entry label{display:block;font-weight:700;margin-bottom:8px}.entry input{font:600 1.05rem system-ui,sans-serif;letter-spacing:.08em;width:100%;padding:12px 10px;border-radius:5px;border:1px solid var(--gold);background:#111316;color:var(--text)}
 .primary{display:block;background:var(--gold);color:#1a160d;border:0;border-radius:5px;padding:12px;width:100%;margin-top:10px;font-weight:700}.secondary{display:block;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:5px;padding:11px;width:100%;margin-top:14px}
-.speech{padding:17px;border-left:4px solid var(--gold);background:#151618;font-size:1.05rem;line-height:1.72}.private{border:1px dashed var(--warn);border-radius:6px;background:#251d1c;padding:18px}.private h3{color:#ecaaa4}.goal{padding:9px 10px;margin:9px 0;border-left:3px solid var(--warn);background:#352522}.goal b{color:#f5b1a9}
+.speech{padding:17px;border-left:4px solid var(--gold);background:#151618;font-size:1.05rem;line-height:1.72}.speech.sorulursa{border-left-color:var(--warn);background:#251d1c}.private{border:1px dashed var(--warn);border-radius:6px;background:#251d1c;padding:18px}.private h3{color:#ecaaa4}.goal{padding:9px 10px;margin:9px 0;border-left:3px solid var(--warn);background:#352522}.goal b{color:#f5b1a9}
 .msg{padding:12px;margin-top:10px;color:#f3c1bc;background:#302222;border-radius:5px;font:.9rem/1.4 system-ui,sans-serif}
 footer{margin-top:25px;padding-top:14px;border-top:1px solid var(--border);text-align:center;font:.76rem/1.5 system-ui,sans-serif;color:var(--muted)}
 :focus-visible{outline:3px solid #f5dc9e;outline-offset:2px}
@@ -24,17 +24,17 @@ footer{margin-top:25px;padding-top:14px;border-top:1px solid var(--border);text-
 <body><main>
 <header><div class="over">1949 · HOLLYWOOD · GİZLİ GALA</div><h1>Kanyon Malikânesi</h1><p>Oyuncuya özel karakter dosyası</p></header>
 <p id="status" class="note" role="status">Şifreli karakter dosyası kontrol ediliyor…</p>
-<div id="error" class="msg" role="alert" hidden>Dosya açılamadı. Lütfen v2.0 rol QR kodunu tekrar okutun. İnternet bağlantınızı kontrol edin.</div>
+<div id="error" class="msg" role="alert" hidden>Dosya açılamadı. Lütfen kendi karakter kartınızdaki QR kodu tekrar okutun ve internet bağlantınızı kontrol edin.</div>
 <div id="app" hidden>
 <div class="role"><small id="num"></small><h2 id="name"></h2><p id="title"></p></div>
 <nav class="tabs" aria-label="Karakter bölümleri">
-<button class="sel" data-part="identity" aria-selected="true">Kimlik</button><button data-part="dialogue" aria-selected="false">Replikler</button><button data-part="private" aria-selected="false">Ajanda ve sırlar</button>
+<button class="sel" data-part="identity" aria-selected="true">Kimlik</button><button data-part="dialogue" aria-selected="false">Tur Yönergeleri</button><button data-part="private" aria-selected="false">Ajanda ve sırlar</button>
 </nav>
 <section id="identity" class="section"><h3>Sizin hakkınızda</h3><p id="about"></p><h3>Karakteri nasıl oynayın?</h3><p id="style"></p><p class="note">Oyun yöneticisi de oynar. Yalnızca kendi kartınızın QR kodunu kullanın.</p></section>
-<section id="dialogue" class="section" hidden><p class="note">Her tur için masayı yöneten oyuncu o tur başladığında ayrı bir kod verecektir. Gelecek turun içeriği henüz açılmaz.</p>
+<section id="dialogue" class="section" hidden><p class="note">Her tur için masayı yöneten oyuncu o tur başladığında ayrı bir kod verecektir. Gelecek turun içeriği henüz açılmaz.</p><p class="note">Bunlar ezber metni değildir: kendi cümlelerinle anlat.</p>
 <div class="roundTabs" id="roundTabs"></div>
-<div id="unlockPanel" class="entry"><label for="roundCode" id="codeLabel">Tur açma kodu</label><input id="roundCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4 haneli tur kodu" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" aria-describedby="pinHelp"><p class="note" id="pinHelp">Oyun yöneticisinden aldığınız 4 rakamı girin.</p><button id="unlock" class="primary">Bu turun metnini aç</button><div id="codeError" class="msg" hidden role="alert">Kod doğru değil veya bu tur için geçerli değil.</div></div>
-<div id="roundContent" hidden><h3 id="roundTitle"></h3><p id="speech" class="speech"></p><button class="secondary" id="closeRound">Tur metnini gizle</button></div></section>
+<div id="unlockPanel" class="entry"><label for="roundCode" id="codeLabel">Tur açma kodu</label><input id="roundCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4 haneli tur kodu" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" aria-describedby="pinHelp"><p class="note" id="pinHelp">Oyun yöneticisinden aldığınız 4 rakamı girin.</p><button id="unlock" class="primary">Bu turun yönergelerini aç</button><div id="codeError" class="msg" hidden role="alert">Kod doğru değil veya bu tur için geçerli değil.</div></div>
+<div id="roundContent" hidden><h3 id="roundTitle"></h3><div id="speech"><h3>Masaya Taşı <span class="note">(kendi cümlelerinle)</span></h3><p id="masaya" class="speech"></p><h3>Sana Sorulursa / Sıkıştırılırsan</h3><p class="note">Yalnızca doğrudan sorulursa ya da önüne kanıt konursa kullan.</p><p id="sorulursa" class="speech sorulursa"></p></div><button class="secondary" id="closeRound">Yönergeleri gizle</button></div></section>
 <section id="private" class="section" hidden><div class="private" id="privateGate"><h3>Yalnızca rol sahibine özel</h3><p>Bu bölüm sizin gerçek geçmişinizi ve şahsi hedeflerinizi içerir. Ekranı başkalarına göstermeyin.</p><button class="primary" id="showPrivate">Kendi sırlarımı aç</button></div>
 <div class="private" id="privateContent" hidden><h3>Yalnızca sizin bildiğiniz gerçekler</h3><p id="secret"></p><h3>Karakter amaçları (puanlama yok)</h3><div id="goals"></div><button class="secondary" id="closePrivate">Sırlarımı gizle</button></div></section>
 </div>
@@ -71,16 +71,17 @@ function selectRound(n){
  $('roundCode').value='';$('codeError').hidden=true;
  showReleased();
 }
+function validRound(o,n){return o.round===n&&typeof o.masaya==='string'&&typeof o.sorulursa==='string';}
 function showReleased(){
  const opened=released.get(visibleRound);
  $('unlockPanel').hidden=!!opened;
  $('roundContent').hidden=!opened;
  if(opened){
    $('roundTitle').textContent=visibleRound+'. Tur';
-   $('speech').textContent=opened;
+   $('masaya').textContent=opened.masaya;$('sorulursa').textContent=opened.sorulursa;
    $('speech').hidden=false;
-   $('closeRound').textContent='Tur metnini gizle';
- }else{$('speech').textContent='';}
+   $('closeRound').textContent='Yönergeleri gizle';
+ }else{$('masaya').textContent='';$('sorulursa').textContent='';}
 }
 async function restoreReleased(){
  savedPins=readPins();
@@ -90,8 +91,8 @@ async function restoreReleased(){
    if(typeof pin!=='string'||!/^[0-9]{4}$/.test(pin)){if(pin!==undefined){delete savedPins[n];changed=true;}continue;}
    try{
      const obj=await openBlock(payload.rounds[n-1],token+'|'+pin,'KM|v1.7|round|'+n);
-     if(obj.round!==n||typeof obj.speech!=='string')throw Error('invalid saved round');
-     released.set(n,obj.speech);
+     if(!validRound(obj,n))throw Error('invalid saved round');
+     released.set(n,obj);
    }catch(_){delete savedPins[n];changed=true;}
  }
  if(changed)savePins();
@@ -120,14 +121,14 @@ async function init(){
    $('unlock').disabled=true;
    try{
       const obj=await openBlock(payload.rounds[n-1],token+'|'+code,'KM|v1.7|round|'+n);
-      if(obj.round!==n||typeof obj.speech!=='string')throw Error('invalid round');
-      released.set(n,obj.speech);savedPins[n]=code;savePins();$('roundCode').value=''; showReleased();
+      if(!validRound(obj,n))throw Error('invalid round');
+      released.set(n,obj);savedPins[n]=code;savePins();$('roundCode').value=''; showReleased();
    }catch(e){$('codeError').hidden=false;}
    finally{$('unlock').disabled=false;}
  });
  $('closeRound').addEventListener('click',()=>{
    const speech=$('speech');speech.hidden=!speech.hidden;
-   $('closeRound').textContent=speech.hidden?'Tur metnini yeniden göster':'Tur metnini gizle';
+   $('closeRound').textContent=speech.hidden?'Yönergeleri yeniden göster':'Yönergeleri gizle';
  });
  $('showPrivate').addEventListener('click',async()=>{
   $('showPrivate').disabled=true;
